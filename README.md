@@ -1,0 +1,1 @@
+This hydraulic system calculator in C is a menu-driven program that computes force, pressure, area, and flow rate using basic formulas like F = P × A and Q = A × v. It allows users to input values and quickly perform essential hydraulic calculations for engineering applications.
