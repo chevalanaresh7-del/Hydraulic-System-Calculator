@@ -1,0 +1,83 @@
+#include <stdio.h>
+
+// Function prototypes
+float calculateForce(float pressure, float area);
+float calculatePressure(float force, float area);
+float calculateArea(float force, float pressure);
+float calculateFlowRate(float area, float velocity);
+
+int main() {
+    int choice;
+    float pressure, area, force, velocity;
+
+    while (1) {
+        printf("\n--- Hydraulic System Calculator ---\n");
+        printf("1. Calculate Force\n");
+        printf("2. Calculate Pressure\n");
+        printf("3. Calculate Area\n");
+        printf("4. Calculate Flow Rate\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter Pressure (Pa): ");
+                scanf("%f", &pressure);
+                printf("Enter Area (m^2): ");
+                scanf("%f", &area);
+                printf("Force = %.2f N\n", calculateForce(pressure, area));
+                break;
+
+            case 2:
+                printf("Enter Force (N): ");
+                scanf("%f", &force);
+                printf("Enter Area (m^2): ");
+                scanf("%f", &area);
+                printf("Pressure = %.2f Pa\n", calculatePressure(force, area));
+                break;
+
+            case 3:
+                printf("Enter Force (N): ");
+                scanf("%f", &force);
+                printf("Enter Pressure (Pa): ");
+                scanf("%f", &pressure);
+                printf("Area = %.4f m^2\n", calculateArea(force, pressure));
+                break;
+
+            case 4:
+                printf("Enter Area (m^2): ");
+                scanf("%f", &area);
+                printf("Enter Velocity (m/s): ");
+                scanf("%f", &velocity);
+                printf("Flow Rate = %.4f m^3/s\n", calculateFlowRate(area, velocity));
+                break;
+
+            case 5:
+                printf("Exiting...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
+
+// Function definitions
+float calculateForce(float pressure, float area) {
+    return pressure * area;  // F = P × A
+}
+
+float calculatePressure(float force, float area) {
+    return force / area;     // P = F / A
+}
+
+float calculateArea(float force, float pressure) {
+    return force / pressure; // A = F / P
+}
+
+float calculateFlowRate(float area, float velocity) {
+    return area * velocity;  // Q = A × v
+}
